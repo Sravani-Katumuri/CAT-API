@@ -1,0 +1,13 @@
+<div class="breed-grid">
+  <mat-card *ngFor="let breed of breeds()">
+    <mat-card-header>
+      <mat-card-title>{{ breed.name }}</mat-card-title>
+      <mat-card-subtitle>{{ breed.origin }}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <p>{{ breed.description }}</p>
+      <p><strong>Life span:</strong> {{ breed.life_span }} years</p>
+      <p><strong>Temperament:</strong> {{ breed.temperament }}</p>
+    </mat-card-content>
+  </mat-card>
+</div>

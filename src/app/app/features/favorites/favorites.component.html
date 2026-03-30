@@ -1,0 +1,20 @@
+<div *ngIf="isLoading()" class="favorites-loading">
+  <p>Loading favorites…</p>
+</div>
+
+<div *ngIf="error()" class="favorites-error">
+  <p>{{ error() }}</p>
+</div>
+
+<div *ngIf="!isLoading() && !error() && favorites().length === 0" class="favorites-empty">
+  <p>No favorites yet. Add from Cats or Breeds first.</p>
+</div>
+
+<div class="favorites-grid" *ngIf="favorites().length > 0">
+  <mat-card *ngFor="let fav of favorites()">
+    <img mat-card-image [src]="fav.image?.url" alt="Favorite cat">
+    <mat-card-actions>
+      <button mat-button color="warn" (click)="removeFavorite(fav.id)">Remove</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

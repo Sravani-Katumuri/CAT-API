@@ -1,0 +1,14 @@
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+mat-card {
+  max-width: 300px;
+}
+img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}

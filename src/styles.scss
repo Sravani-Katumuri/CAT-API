@@ -1,0 +1,263 @@
+/* Global styles & Reset */
+:root {
+  /* Soft, trendy light mode palette */
+  --bg-primary: #f8fafc;        /* Slate 50 */
+  --bg-surface: #ffffff;
+  --bg-secondary: #f1f5f9;      /* Slate 100 */
+  --text-primary: #0f172a;      /* Slate 900 */
+  --text-secondary: #475569;    /* Slate 600 */
+  --text-muted: #94a3b8;        /* Slate 400 */
+  
+  --brand-primary: #6366f1;     /* Indigo 500 */
+  --brand-primary-light: #e0e7ff; /* Indigo 100 */
+  --brand-accent: #ec4899;      /* Pink 500 */
+  
+  --border-light: #e2e8f0;      /* Slate 200 */
+  
+  /* Soft shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-soft: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+  
+  /* Radii */
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Nunito', sans-serif;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Fredoka', sans-serif;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* ========================= */
+/* 🎯 ANGULAR MATERIAL OVERRIDES */
+/* ========================= */
+
+/* Global Cards */
+.mat-mdc-card {
+  background: var(--bg-surface) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-soft) !important;
+  border: 1px solid var(--border-light) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Global Buttons */
+.mat-mdc-raised-button, .mat-mdc-button, .mat-mdc-stroked-button {
+  font-family: 'Fredoka', sans-serif !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  letter-spacing: 0 !important;
+}
+
+.mat-mdc-raised-button.mat-primary {
+  background-color: var(--brand-primary) !important;
+  color: white !important;
+}
+
+/* Form Fields */
+.mat-mdc-form-field {
+  .mdc-text-field--filled {
+    background-color: var(--bg-surface) !important;
+    border-radius: 100px !important;
+    padding: 0 24px !important;
+    border: 1px solid var(--border-light) !important;
+    transition: all 0.3s ease;
+    
+    &:hover, &:focus-within {
+      background-color: var(--bg-secondary) !important;
+      border-color: var(--brand-primary-light) !important;
+    }
+  }
+
+  .mdc-line-ripple {
+    display: none !important;
+  }
+  
+  .mdc-floating-label {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    font-size: 14px !important;
+  }
+  
+  .mdc-floating-label--float-above {
+    transform: translateY(-150%) scale(0.75) !important;
+    color: var(--brand-primary) !important;
+  }
+}
+
+/* Slide Toggles */
+.mat-mdc-slide-toggle {
+  .mdc-switch:not(:disabled) .mdc-switch__track {
+    background-color: #cbd5e1 !important; 
+  }
+  
+  .mdc-switch.mdc-switch--selected:not(:disabled) .mdc-switch__track {
+    background-color: var(--brand-primary-light) !important;
+  }
+  
+  .mdc-switch.mdc-switch--selected:not(:disabled) .mdc-switch__handle {
+    background-color: var(--brand-primary) !important;
+  }
+  
+  .mdc-label {
+    font-family: 'Inter', sans-serif !important;
+    color: var(--text-secondary) !important;
+    font-weight: 500 !important;
+  }
+}
+
+/* Dropdown tweaks */
+::ng-deep .mat-mdc-select-value-text {
+  color: var(--text-primary) !important;
+  font-weight: 500;
+}
+
+/* ========================= */
+/* 🔔 SNACKBAR FINAL */
+/* ========================= */
+
+.mat-mdc-snack-bar-container {
+  background: var(--text-primary) !important;
+  color: #ffffff !important;
+  font-weight: 500;
+  border-radius: 12px !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.snackbar-success {
+  background: #10b981 !important; /* Emerald 500 */
+}
+
+.snackbar-error {
+  background: #ef4444 !important; /* Red 500 */
+}
+
+/* ========================= */
+/* 🔎 MODERN SEARCH BARS & TOGGLES */
+/* ========================= */
+
+.mat-mdc-form-field {
+  width: 100%;
+  
+  .mdc-text-field--filled, .mdc-text-field--outlined {
+    background-color: var(--bg-secondary) !important;
+    border-radius: 100px !important;
+    padding: 0 24px !important;
+    border: 1px solid transparent !important;
+    transition: all 0.3s ease;
+    
+    &:hover, &.mdc-text-field--focused {
+      background-color: transparent !important;
+      border-color: var(--brand-primary) !important;
+      box-shadow: 0 0 0 4px var(--brand-primary-light) !important;
+    }
+  }
+
+  .mdc-line-ripple {
+    display: none !important;
+  }
+}
+
+.mat-mdc-slide-toggle {
+  .mdc-switch:not(:disabled) .mdc-switch__track {
+    background-color: var(--border-light) !important; 
+  }
+  
+  .mdc-switch.mdc-switch--selected:not(:disabled) .mdc-switch__track {
+    background-color: var(--brand-primary-light) !important;
+  }
+  
+  .mdc-switch.mdc-switch--selected:not(:disabled) .mdc-switch__handle {
+    background-color: var(--brand-primary) !important;
+  }
+}
+
+/* ========================= */
+/* 🖱️ CUSTOM MAC SCROLLBARS */
+/* ========================= */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; 
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4); 
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7); 
+}
+
+/* ========================= */
+/* 🦴 SKELETON SHIMMER LOADERS */
+/* ========================= */
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton-base {
+  animation: shimmer 1.5s infinite linear;
+  background: var(--bg-secondary);
+  background: linear-gradient(to right, var(--bg-secondary) 8%, var(--border-light) 38%, var(--bg-secondary) 54%);
+  background-size: 1000px 100%;
+}
+
+.skeleton-box {
+  @extend .skeleton-base;
+  border-radius: var(--radius-lg);
+  display: block;
+}
+
+.skeleton-text {
+  @extend .skeleton-base;
+  height: 16px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.skeleton-circle {
+  @extend .skeleton-base;
+  border-radius: 50%;
+  display: block;
+}
+
+/* Common Skeleton Grids */
+.skeleton-grid-standard {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  width: 100%;
+  
+  .skeleton-card {
+    height: 350px;
+    border-radius: var(--radius-lg);
+  }
+}

@@ -1,0 +1,9 @@
+<div class="votes-grid">
+  <mat-card *ngFor="let cat of cats()">
+    <img mat-card-image [src]="cat.url" alt="Cat image">
+    <mat-card-actions>
+      <button mat-button color="primary" (click)="vote(cat.id, 1)">👍 Upvote</button>
+      <button mat-button color="warn" (click)="vote(cat.id, 0)">👎 Downvote</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

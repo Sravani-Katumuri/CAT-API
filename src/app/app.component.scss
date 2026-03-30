@@ -1,0 +1,120 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+.top-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+
+  .logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 8px;
+    margin-right: 32px;
+    
+    mat-icon {
+      color: var(--brand-primary);
+      transform: scale(1.2);
+    }
+
+    .logo-text {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--text-primary);
+      letter-spacing: -0.3px;
+    }
+    
+    &:hover mat-icon {
+      transform: scale(1.3) rotate(10deg);
+      transition: transform 0.3s ease;
+    }
+  }
+
+  .nav-links {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+
+    a {
+      font-size: 14px;
+      color: var(--text-secondary) !important;
+      border-radius: 8px;
+      padding: 0 16px;
+      
+      &:hover {
+        background-color: var(--bg-secondary);
+        color: var(--text-primary) !important;
+      }
+      
+      &.active-link {
+        background-color: var(--brand-primary-light);
+        color: var(--brand-primary) !important;
+        font-weight: 600 !important;
+      }
+    }
+  }
+
+  .spacer {
+    flex: 1 1 auto;
+  }
+
+  .stats-btn {
+    color: var(--text-secondary);
+    &:hover {
+      color: var(--brand-primary);
+      background-color: var(--brand-primary-light);
+    }
+  }
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  /* No global max-width or padding — each page controls its own layout */
+  /* Inner pages use their own padding; home page bleeds full width */
+}
+
+/* Inner pages (non-home) use this wrapper inside their own component */
+:host ::ng-deep .page-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .top-navbar {
+    padding: 0 12px;
+    
+    .logo-text {
+      display: none; /* Hide text on mobile, keep icon */
+    }
+    
+    .nav-links a {
+      padding: 0 8px;
+      font-size: 13px;
+    }
+  }
+  
+  .main-content {
+    padding: 0;
+  }
+}
